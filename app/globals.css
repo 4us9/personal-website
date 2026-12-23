@@ -1,48 +1,44 @@
 @import "tailwindcss";
 
-.gradient-hero {
-  position: relative;
-  min-height: 100vh;
+@theme inline {
+  --font-display: var(--font-kanit-f), var(--font-fugaz);
+}
+
+html {
   background-color: #000;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  contain: layout style;
 }
 
-.gradient-hero .container {
-  position: relative;
-  padding-left: 2rem;
-  padding-right: 2rem;
+a:focus-visible {
+  outline: 3px solid #7dd3fc;
+  outline-offset: 3px;
+}
+
+/* one fixed layer behind the whole page */
+.page-gradient {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 100lvh;   /* doesn't jump when a phone hides its address bar */
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* The blur sits inside the layer that rotates, so the browser blurs once and
+   only turns the result. The circle looks the same either way. */
+.page-gradient .spinning-gradient {
+  position: absolute;
+  top: calc(50% - 35vmin);
+  left: calc(50% - 35vmin);
+  width: 70vmin;
+  height: 70vmin;
+  will-change: transform;
+}
+
+.page-gradient .blur-layer {
   width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  margin-left: 125px;
-  margin-right: 125px;
-  margin-top: auto;
-  margin-bottom: auto;
-  max-width: 739px;
-}
-
-/* blur layer — static, centered, never animates */
-.gradient-hero .blur {
-  filter: blur(100px);
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-
-
-
-/* gradient fills the mask and does pure rotation */
-.gradient-hero .spinning-gradient {
-  position: absolute;
-  inset: 0;
+  height: 100%;
   border-radius: 50%;
-  animation: spin 20s linear infinite;   /* slower, drifting-ice calm */
+  filter: blur(100px);
   background: conic-gradient(
     from 0deg,
     #0a2472,   /* deep ocean navy */
@@ -55,15 +51,56 @@
     #0a2472    /* back to navy — seamless loop */
   );
 }
-.gradient-hero .gradient-mask {
+
+/* dark see-through section */
+.panel {
+  border: 1px solid rgb(255 255 255 / .12);
+  border-radius: 1.5rem;
+  background:
+    linear-gradient(rgb(255 255 255 / .04) 0 0),
+    rgb(2 5 16 / .66);
+}
+
+/* The gradient is already blurred, so phones skip this extra work. */
+@media (min-width: 48rem) {
+  .panel {
+    backdrop-filter: blur(8px);
+  }
+}
+
+/* soft shade that keeps the hero text readable when the bright part passes */
+.hero-text {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-text::before {
+  content: "";
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 70vmin;
-  height: 70vmin;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  overflow: hidden;
+  z-index: -1;
+  inset: -3rem -1.5rem;   /* stops at the screen edge on phones */
+  background: rgb(0 0 0 / .55);
+  filter: blur(2rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .page-gradient .spinning-gradient {
+    animation: spin 20s linear infinite;   /* slower, drifting-ice calm */
+  }
+
+  .hero-text > * {
+    animation: fadeUp .8s ease both;
+  }
+
+  .hero-text > :nth-child(2) { animation-delay: .1s; }
+  .hero-text > :nth-child(3) { animation-delay: .2s; }
+  .hero-text > :nth-child(4) { animation-delay: .3s; }
+  .hero-text > :nth-child(5) { animation-delay: .4s; }
+  .hero-text > :nth-child(6) { animation-delay: .5s; }
 }
 
 @keyframes spin {
@@ -71,57 +108,7 @@
   to   { transform: rotate(360deg); }
 }
 
-
-.gradient-hero .content-wrap {
-  width: 100%;
-  position: relative;
-  color: white;
-  margin-top: 24px;
-
-}
-
-.gradient-hero {
-  display: flex;
-  flex-direction: column;
-  align-items: center;      /* ← centers children horizontally, shrinks them */
-  justify-content: center;  /* ← centers children vertically → pushes it down */
-  min-height: 80vh;
-}
-
-.gradient-hero em {
-  font-family: 'Times New Roman', serif;
-  font-weight: lighter;
-  font-size: 64px;
-  letter-spacing: -3px;
-}
-
-.gradient-hero .intro {
-  font-size: 28px;
-  color: rgba(255, 255, 255, 1);
-  line-height: 130%;
-}
-
-.gradient-hero .body-copy {
-  margin-top: 30px;
-  position: relative;
-  font-size: 20px;
-  line-height: 130%;
-  left: 180px;
-  font-family: Arial, sans-serif;
-  color: rgba(255, 255, 255, 0.7);
-}
-
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(20px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-
-.gradient-hero h1 {
-  animation: fadeUp 0.8s ease forwards;
-}
-
-.gradient-hero .content-wrap p {
-  opacity: 0;                       /* start hidden */
-  animation: fadeUp 1s ease 0.5s forwards;  /* 0.5s delay → comes after name */
-}
-

@@ -1,138 +1,103 @@
 import Image from "next/image";
-import { Fugaz_One } from 'next/font/google';
-import { AiFillLinkedin, AiFillGithub, AiFillMail } from 'react-icons/ai';
 
-import ProjectCard from "@/components/ProjectCard";
+import CtaLink from "@/components/CtaLink";
+import ExperienceTimeline from "@/components/ExperienceTimeline";
+import Facts from "@/components/Facts";
 import FadeInSection from "@/components/FadeInSection";
-
-const fugaz = Fugaz_One({
-  weight: '400',
-  subsets:['latin'], 
-  variable: '--fugaz'
-});
-
+import FindMe from "@/components/FindMe";
+import ProjectCard from "@/components/ProjectCard";
+import Section from "@/components/Section";
+import SiteNav from "@/components/SiteNav";
+import SocialIcons from "@/components/SocialIcons";
+import { contact, findMe, footer, hero, links, projects, story } from "@/content/site";
 
 export default function Home() {
+  const [lineStart, lineEnd = ""] = hero.line.split(hero.highlight);
+  const highlighted = hero.line.includes(hero.highlight);
+  const [feature, ...rest] = projects.items;
+
   return (
     <>
-        
-      <header className="sticky top-0 z-50 w-full bg-violet-600 py-4 px-8">
-        <div className="flex justify-end items-center gap-5 text-3xl">
-          <a href="https://www.linkedin.com/in/austinpang9" target="_blank" rel="noopener noreferrer">
-            <AiFillLinkedin className="text-white hover:text-sky-400 transition-colors" />
-          </a>
-          <a href="https://www.github.com/4us9" target="_blank" rel="noopener noreferrer">
-            <AiFillGithub className="text-white hover:text-sky-400 transition-colors"/>
-          </a>
-          
-          <a href="mailto:austinpang19@gmail.com">
-            <AiFillMail className="text-white hover:text-sky-400 transition-colors" />
-          </a>
+      <div aria-hidden="true" className="page-gradient">
+        <div className="spinning-gradient">
+          <div className="blur-layer" />
         </div>
-      </header>
-  
-  <section className="gradient-hero">
-    <div className="blur">
-      <div className="gradient-mask">
-        <div className="spinning-gradient"></div>
       </div>
-    </div>
 
-        {/* two-column content */}
-  <div className="content-wrap grid grid-cols-1 md:grid-cols-2 items-center gap-12 px-8 md:px-16 max-w-6xl mx-auto">
+      <SiteNav />
 
-    {/* LEFT column — text */}
-    <div className="flex flex-col items-start text-left gap-5">
-      <span className="text-4xl tracking-wide text-white/70">HELLO! 👋 I'M</span>
+      <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pb-6 md:gap-10 md:px-8 md:pb-10">
+        <section id="hero" className="hero grid items-center gap-10 px-2 pb-6 pt-8 md:min-h-[82vh] md:grid-cols-[1.2fr_1fr] md:gap-12 md:py-14">
+          <div className="hero-text flex flex-col items-start gap-4 md:gap-5">
+            <p className="text-2xl tracking-wide text-white/90 md:text-4xl">{hero.eyebrow}</p>
+            <h1 className="font-display text-6xl text-white lg:text-8xl">{hero.name}</h1>
+            <p className="max-w-lg text-xl leading-snug text-white md:text-3xl">
+              {lineStart}
+              {highlighted && <span className="font-semibold text-sky-300">{hero.highlight}</span>}
+              {lineEnd}
+            </p>
+            <p className="text-balance max-w-md leading-relaxed text-white/90">{hero.secondLine}</p>
+            <div className="mt-1 flex flex-wrap gap-3">
+              {links.youtube ? (
+                <>
+                  <CtaLink href={links.youtube} cta="hero-watch">{hero.watchButton}</CtaLink>
+                  <CtaLink href="#projects" cta="hero-projects" variant="outline">{hero.projectsButton}</CtaLink>
+                </>
+              ) : (
+                <>
+                  <CtaLink href="#projects" cta="hero-projects">{hero.projectsButton}</CtaLink>
+                  <CtaLink href="#contact" cta="hero-contact" variant="outline">{hero.contactButton}</CtaLink>
+                </>
+              )}
+            </div>
+            <SocialIcons placement="hero" />
+          </div>
 
-      <h1 className={`${fugaz.className} hero-name text-8xl`}>
-        Austin Pang
-      </h1>
+          <Image
+            className="mx-auto h-auto w-full max-w-80 rounded-2xl md:mr-0 md:max-w-sm"
+            src={hero.photo.src}
+            alt={hero.photo.alt}
+            width={hero.photo.width}
+            height={hero.photo.height}
+            sizes="(min-width: 768px) 384px, 320px"
+            loading="eager"
+          />
+        </section>
 
-      <p className="text-lg md:text-xl text-white/90 max-w-md leading-relaxed">
-        A final-year Computer Science student at the University of Saskatchewan,
-        graduating <span className="text-sky-300 font-semibold">April 2027</span>.
-        I build with <span className="text-sky-300 font-semibold">AI agents</span>,{" "}
-        <span className="text-sky-300 font-semibold">full-stack development</span>,
-        and accessibility testing. 
-      </p>
+        <FadeInSection>
+          <Facts />
+        </FadeInSection>
 
+        <Section id="projects" heading={projects.heading}>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+            <ProjectCard project={feature} wide />
+            {rest.map((project, i) => (
+              // An odd one out takes the whole last row instead of leaving a gap.
+              <ProjectCard key={project.id} project={project} wide={rest.length % 2 === 1 && i === rest.length - 1} />
+            ))}
+          </div>
+        </Section>
 
-      {/* icons */}
-      <div className="flex items-center gap-5 text-3xl mt-2">
-        <a href="https://www.linkedin.com/in/austinpang9" target="_blank" rel="noopener noreferrer">
-          <AiFillLinkedin className="text-white hover:text-sky-400 transition-colors" />
-        </a>
-        <a href="https://www.github.com/4us9" target="_blank" rel="noopener noreferrer">
-          <AiFillGithub className="text-white hover:text-sky-400 transition-colors" />
-        </a>
-        
-        <a href="mailto:austinpang19@gmail.com">
-          <AiFillMail className="text-white hover:text-sky-400 transition-colors" />
-        </a>
-      </div>
-    </div>
+        <Section id="find-me" heading={findMe.heading}>
+          <FindMe />
+        </Section>
 
-    {/* RIGHT column — photo */}
-    <div className="flex justify-center md:justify-end">
-      <Image
-        className="rounded-2xl"
-        src="/landing_page.jpeg"
-        alt="Austin Pang"
-        width={400}
-        height={500}
-        priority
-      />
-    </div>
-  </div>
-  </section>
+        <Section id="story" heading={story.heading}>
+          <ExperienceTimeline />
+        </Section>
 
-<section className="bg-[#020510] pt-20 pb-24">
-  <FadeInSection>
-    <div className="max-w-6xl mx-auto px-8 md:px-16">
-      <h2 className={`${fugaz.className} text-white text-5xl mb-10`}>
-        Featured Projects
-      </h2>
+        <Section id="contact" heading={contact.heading}>
+          <div className="flex max-w-2xl flex-col items-start gap-4">
+            <p className="text-xl leading-relaxed text-white">{contact.text}</p>
+            <CtaLink href={links.email} cta="contact-email" className="mt-2">{contact.button}</CtaLink>
+          </div>
+        </Section>
+      </main>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
-        <ProjectCard
-          image="/crashcode.png"
-          title="CrashCode: AI-Agent Accessibility Testing Tool"
-          description="1st place at Co.Hack (team of 4): a web app where 7 LLM agents, each simulating a user with a disability, navigate real websites in parallel browsers and report accessibility issues with code fixes."
-          tags={["React", "TypeScript", "Tailwind", "LLM Agents", "WebSockets"]}
-        />
-        <ProjectCard
-          image="/sentra.png"
-          title="Sentra: Payment Firewall for AI Agents"
-          description="Built for the PayPal AI Hackathon: a checkpoint between AI agents and payment rails. Every payment is checked against a human-issued mandate through four layers (schema, rules, anomaly, intent), unsafe requests are blocked before reaching PayPal or Stripe, and every decision lands in a hash-chained ledger."
-          repo="https://github.com/4us9/sentra"
-          tags={["Next.js", "TypeScript", "Fastify", "Prisma", "PayPal", "Stripe", "MCP"]}
-        />
-        <ProjectCard
-          image="/dna-ml.png"
-          title="DNA Promoter Sequence Classifier"
-          description="Full-stack web app that classifies DNA sequences as promoters or non-promoters using a Random Forest model with 6-mer features, hitting 95% test accuracy."
-          repo="https://github.com/4us9/dna-seq-classifier"
-          tags={["React", "Tailwind", "FastAPI", "scikit-learn", "Python"]}
-        />
-      </div>
-    </div>
-  </FadeInSection>
-</section>
-
-{/* <section className="bg-[#020510] pt-20 pb-24">
-  <FadeInSection>
-    <div className="max-w-6xl mx-auto px-8 md:px-16">
-      <h2 className={`${fugaz.className} text-white text-5xl mb-10`}>
-        Outside of Coding
-      </h2>
-      <p>
-        I am highly competitive at running...
-      </p>
-    </div>
-  </FadeInSection>
-</section> */}
-
-</>
+      <footer className="mx-auto flex w-full max-w-6xl flex-col items-center gap-6 px-4 pb-10 pt-4 md:grid md:grid-cols-[1fr_auto_1fr] md:px-8">
+        <SocialIcons placement="footer" />
+        <Image {...footer.logo} alt={footer.logo.alt} className="h-10 w-auto" />
+      </footer>
+    </>
   );
 }
