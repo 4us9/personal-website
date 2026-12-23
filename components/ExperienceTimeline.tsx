@@ -3,29 +3,21 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { FiCpu, FiVideo } from "react-icons/fi";
+import { FiAward, FiBookOpen, FiCpu, FiTrendingUp, FiVideo } from "react-icons/fi";
+import { story } from "@/content/site";
+import { useToday } from "@/lib/today";
 import styles from "./ExperienceTimeline.module.css";
 
-const roles = [
-  {
-    title: "Content Creator",
-    organization: "YouTube",
-    date: "2021 — 2024",
-    description: "Produced 60 videos, including one that reached over 200,000 views.",
-    icon: FiVideo,
-    current: false,
-  },
-  {
-    title: "AI Automation Developer",
-    organization: "EdvisingU",
-    date: "Since October 2026",
-    description: "Building a workflow that turns course material into long-form videos and short clips.",
-    icon: FiCpu,
-    current: true,
-  },
-];
+const icons = {
+  video: FiVideo,
+  award: FiAward,
+  cpu: FiCpu,
+  growth: FiTrendingUp,
+  school: FiBookOpen,
+};
 
-export default function ExperienceTimeline({ headingClass }: { headingClass: string }) {
+export default function ExperienceTimeline() {
+  const today = useToday();
   const frame = useRef<HTMLDivElement>(null);
   const smoke = useRef<HTMLVideoElement>(null);
 
@@ -57,10 +49,16 @@ export default function ExperienceTimeline({ headingClass }: { headingClass: str
       });
 
       scene.fromTo(element, { "--arc-position": "-12%" }, { "--arc-position": "112%", duration: 1 }, 0)
-        .fromTo(video, { y: 12 }, { y: -12, duration: 1 }, 0)
-        .fromTo(`.${styles.past} article`, { y: 14, opacity: 0.55 }, { y: 0, opacity: 1, duration: 0.22 }, 0.04)
-        .fromTo(`.${styles.present} article`, { y: 18, opacity: 0.55 }, { y: 0, opacity: 1, duration: 0.25 }, 0.24)
-        .fromTo(`.${styles.now}`, { "--halo": "3px" }, { "--halo": "12px", duration: 0.18 }, 0.41);
+        .fromTo(video, { y: 12 }, { y: -12, duration: 1 }, 0);
+
+      gsap.utils.toArray<HTMLElement>(`.${styles.card}`).forEach((card) => {
+        gsap.fromTo(card, { y: 16, opacity: 0.75 }, {
+          y: 0,
+          opacity: 1,
+          ease: "none",
+          scrollTrigger: { trigger: card.parentElement, start: "top 95%", end: "top 65%", scrub: 0.45 },
+        });
+      });
 
       return () => {
         video.pause();
@@ -71,49 +69,45 @@ export default function ExperienceTimeline({ headingClass }: { headingClass: str
   }, []);
 
   return (
-    <section id="experience" aria-labelledby="experience-heading" className={styles.section}>
-      <div className="max-w-6xl mx-auto px-8 md:px-16">
-        <div className={styles.heading}>
-          <h2 id="experience-heading" className={headingClass}>Work Experience</h2>
-        </div>
-        <div ref={frame} className={styles.frame}>
-          <div aria-hidden="true" className={styles.field}>
-            <video
-              ref={smoke}
-              className={styles.smoke}
-              src="/experience/evaporating-smoke.mp4"
-              poster="/experience/smoke.webp"
-              width={512}
-              height={272}
-              preload="none"
-              muted
-              playsInline
-              loop
-              disablePictureInPicture
-            />
-            <div className={styles.lightning}>
-              <div className={styles.tree} />
-              <div className={styles.charge} />
-            </div>
-          </div>
-          <ol className={styles.timeline}>
-            {roles.map(({ title, organization, date, description, icon: Icon, current }) => (
-              <li key={title} className={current ? styles.present : styles.past}>
-                <article className={styles.card}>
-                  <div className={styles.meta}>
-                    <Icon aria-hidden="true" className={styles.icon} />
-                    <span>{date}</span>
-                    {current && <span className={styles.now}>NOW</span>}
-                  </div>
-                  <h3>{title}</h3>
-                  <p className={styles.organization}>{organization}</p>
-                  <p className={styles.description}>{description}</p>
-                </article>
-              </li>
-            ))}
-          </ol>
+    <div ref={frame} className={styles.frame} style={{ "--entries": story.entries.length } as React.CSSProperties}>
+      <div aria-hidden="true" className={styles.field}>
+        <video
+          ref={smoke}
+          className={styles.smoke}
+          src="/experience/evaporating-smoke.mp4"
+          poster="/experience/smoke.webp"
+          width={512}
+          height={272}
+          preload="none"
+          muted
+          playsInline
+          loop
+          disablePictureInPicture
+        />
+        <div className={styles.lightning}>
+          <div className={styles.tree} />
+          <div className={styles.charge} />
         </div>
       </div>
-    </section>
+      <ol className={styles.timeline}>
+        {story.entries.map(({ when, title, line, icon, now }, i) => {
+          const Icon = icons[icon];
+          const current = !!now && !!today && today >= now.from && today <= now.until;
+          return (
+            <li key={title} className={`${i % 2 ? styles.right : styles.left} ${current ? styles.current : ""}`}>
+              <article className={styles.card}>
+                <div className={styles.meta}>
+                  <Icon aria-hidden="true" className={styles.icon} />
+                  <span>{when}</span>
+                  {current && <span className={styles.now}>{story.nowLabel}</span>}
+                </div>
+                <h3>{title}</h3>
+                <p className={styles.description}>{line}</p>
+              </article>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }

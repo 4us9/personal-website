@@ -1,36 +1,12 @@
-.section {
-  color: #f3f3f6;
-  padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(1.5rem, 4vw, 3.5rem);
-  background: linear-gradient(#000, #06080e 48%, #020510);
-  font-family: var(--font-geist-sans), sans-serif;
-}
-
-.heading {
-  display: flex;
-  align-items: center;
-  gap: clamp(1rem, 4vw, 3rem);
-  margin-bottom: 2rem;
-}
-
-.heading h2 {
-  font-size: clamp(2.25rem, 5vw, 3rem);
-  line-height: 1.1;
-}
-
-.heading::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, #686877, transparent);
-}
-
 .frame {
   --tree-art: url("/experience/discharge.svg");
   --arc-position: 50%;
   position: relative;
   isolation: isolate;
+  color: #f3f3f6;
+  font-family: var(--font-geist-sans), sans-serif;
   border: 1px solid #666673;
-  background: radial-gradient(ellipse at 49% 60%, #171824, #090a10 62%, #06070b);
+  background: radial-gradient(ellipse at 49% 60%, #17182499, #090a10b3 62%, #06070bb3);
   box-shadow: 4px 5px 0 #050609, 5px 6px 0 #3a3c47;
 }
 
@@ -80,7 +56,8 @@
 .tree,
 .charge,
 .lightning::after {
-  background: var(--tree-art) center / 100% 100% no-repeat;
+  /* One copy of the art has a left and a right branch, so it covers two entries. */
+  background: var(--tree-art) top / 100% calc(200% / var(--entries)) repeat-y;
 }
 
 .tree {
@@ -128,8 +105,7 @@
 
 .timeline {
   display: grid;
-  grid-template-rows: repeat(2, 1fr);
-  min-height: 31rem;
+  grid-auto-rows: 1fr;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -138,15 +114,15 @@
 .timeline li {
   display: flex;
   align-items: center;
-  padding-block: 1.5rem;
+  padding-block: 1.25rem;
 }
 
-.past {
+.left {
   width: 40%;
   padding-left: 3.5%;
 }
 
-.present {
+.right {
   width: 42%;
   margin-left: auto;
   padding-right: 3.5%;
@@ -175,15 +151,18 @@
   transform: translate(50%, -50%);
 }
 
-.present .card::before {
+.right .card::before {
   left: 0;
   right: auto;
   transform: translate(-50%, -50%);
+}
+
+.current .card::before {
   background: #d6fff0;
   box-shadow: 0 0 0 4px #172321, 0 0 16px 4px #a0f2d875;
 }
 
-.present .card {
+.current .card {
   border-color: #838d8e;
   background: linear-gradient(130deg, #1b2225fa, #0c1017fa 70%);
 }
@@ -241,17 +220,10 @@
   text-wrap: balance;
 }
 
-.organization {
-  margin-top: .3rem;
-  color: #c8c7d3;
-  font-size: .92rem;
-  font-weight: 500;
-}
-
 .description {
   margin-top: .8rem;
   color: #b9b9c5;
-  font-size: .88rem;
+  font-size: .95rem;
   line-height: 1.55;
 }
 
@@ -265,10 +237,6 @@
     width: var(--branch-width);
   }
 
-  .timeline {
-    min-height: 29rem;
-  }
-
   .timeline li {
     width: auto;
     margin-left: var(--branch-width);
@@ -276,7 +244,7 @@
     padding: 1rem 0;
   }
 
-  .past .card::before {
+  .left .card::before {
     left: 0;
     right: auto;
     transform: translate(-50%, -50%);
@@ -284,10 +252,6 @@
 }
 
 @media (max-width: 27rem) {
-  .section > div {
-    padding-inline: 1.1rem;
-  }
-
   .meta {
     gap: .45rem;
   }

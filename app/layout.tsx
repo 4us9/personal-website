@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Fugaz_One, Geist, Geist_Mono } from "next/font/google";
+import { metadata as site } from "@/content/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,9 +13,29 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const fugaz = Fugaz_One({
+  weight: "400",
+  variable: "--font-fugaz",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
-  title: "Austin Pang",
-  description: "Fourth-year Computer Science student. AI agents, full-stack development, and more. Open to remote winter internships and 2027 new grad roles.",
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
+  openGraph: {
+    type: "website",
+    url: "/",
+    title: site.title,
+    description: site.description,
+    images: [site.image],
+  },
+  twitter: {
+    card: "summary",
+    title: site.title,
+    description: site.description,
+    images: [site.image],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -23,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${fugaz.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
