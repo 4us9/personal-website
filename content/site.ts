@@ -215,7 +215,6 @@ export const story = {
 export const contact = {
   heading: "Message me",
   text: "If you run a business and someone does the same task by hand every week, tell me what it is. I'm collecting real problems to build for.",
-  secondLine: "For hiring, a talk, or a question about something I built, it's the same inbox.",
   button: "Email me",
 };
 

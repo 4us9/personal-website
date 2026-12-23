@@ -89,7 +89,6 @@ export default function Home() {
         <Section id="contact" heading={contact.heading}>
           <div className="flex max-w-2xl flex-col items-start gap-4">
             <p className="text-xl leading-relaxed text-white">{contact.text}</p>
-            <p className="leading-relaxed text-white/80">{contact.secondLine}</p>
             <CtaLink href={links.email} cta="contact-email" className="mt-2">{contact.button}</CtaLink>
           </div>
         </Section>
