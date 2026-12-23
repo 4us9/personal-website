@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
 import { facts, type Fact } from "@/content/site";
 import { termFact, useToday } from "@/lib/today";
 
@@ -11,27 +10,27 @@ function CountUp({ to }: { to: number }) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const media = gsap.matchMedia();
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      const counter = { value: 0 };
-      el.textContent = "0";
-      const obs = new IntersectionObserver(([e]) => {
-        if (!e.isIntersecting) return;
-        obs.disconnect();
-        gsap.to(counter, {
-          value: to,
-          duration: 1.4,
-          ease: "power2.out",
-          onUpdate: () => { el.textContent = format(counter.value); },
-        });
-      }, { threshold: 0.5 });
-      obs.observe(el);
-      return () => {
-        obs.disconnect();
-        el.textContent = format(to);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let frame = 0;
+    el.textContent = "0";
+    const obs = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      obs.disconnect();
+      const start = performance.now();
+      const tick = (now: number) => {
+        const progress = Math.min(1, Math.max(0, (now - start) / 1400));
+        el.textContent = format(to * (1 - (1 - progress) ** 3));
+        if (progress < 1) frame = requestAnimationFrame(tick);
       };
-    });
-    return () => media.revert();
+      frame = requestAnimationFrame(tick);
+    }, { threshold: 0.5 });
+    obs.observe(el);
+    return () => {
+      obs.disconnect();
+      cancelAnimationFrame(frame);
+      el.textContent = format(to);
+    };
   }, [to]);
   return <span ref={ref}>{format(to)}</span>;
 }

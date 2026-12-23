@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { FiAward, FiBookOpen, FiCpu, FiTrendingUp, FiVideo } from "react-icons/fi";
 import { story } from "@/content/site";
 import { useToday } from "@/lib/today";
@@ -21,51 +19,29 @@ export default function ExperienceTimeline() {
   const frame = useRef<HTMLDivElement>(null);
   const smoke = useRef<HTMLVideoElement>(null);
 
+  // The scroll effects are in the CSS. This only plays the smoke while it's on screen.
   useEffect(() => {
     const element = frame.current;
     const video = smoke.current;
     if (!element || !video) return;
 
-    gsap.registerPlugin(ScrollTrigger);
-    const media = gsap.matchMedia(element);
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      const scene = gsap.timeline({
-        defaults: { ease: "none" },
-        scrollTrigger: {
-          trigger: element,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: 0.45,
-          onToggle: ({ isActive }) => {
-            element.toggleAttribute("data-in-view", isActive);
-            if (isActive) {
-              // Keep the poster visible when the browser restricts playback.
-              void video.play().catch(() => {});
-            } else {
-              video.pause();
-            }
-          },
-        },
-      });
-
-      scene.fromTo(element, { "--arc-position": "-12%" }, { "--arc-position": "112%", duration: 1 }, 0)
-        .fromTo(video, { y: 12 }, { y: -12, duration: 1 }, 0);
-
-      gsap.utils.toArray<HTMLElement>(`.${styles.card}`).forEach((card) => {
-        gsap.fromTo(card, { y: 16, opacity: 0.75 }, {
-          y: 0,
-          opacity: 1,
-          ease: "none",
-          scrollTrigger: { trigger: card.parentElement, start: "top 95%", end: "top 65%", scrub: 0.45 },
-        });
-      });
-
-      return () => {
-        video.pause();
-        element.removeAttribute("data-in-view");
-      };
-    });
-    return () => media.revert();
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let onScreen = false;
+    const update = () => {
+      const active = onScreen && !reduced.matches;
+      element.toggleAttribute("data-in-view", active);
+      // The poster stays visible when the browser restricts playback.
+      if (active) void video.play().catch(() => {});
+      else video.pause();
+    };
+    const obs = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; update(); });
+    obs.observe(element);
+    reduced.addEventListener("change", update);
+    return () => {
+      obs.disconnect();
+      reduced.removeEventListener("change", update);
+      video.pause();
+    };
   }, []);
 
   return (
@@ -86,8 +62,8 @@ export default function ExperienceTimeline() {
         />
         <div className={styles.lightning}>
           <div className={styles.tree} />
-          <div className={styles.charge} />
         </div>
+        <div className={styles.shade} />
       </div>
       <ol className={styles.timeline}>
         {story.entries.map(({ when, title, line, icon, now }, i) => {

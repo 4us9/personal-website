@@ -19,9 +19,7 @@ export default function Home() {
   return (
     <>
       <div aria-hidden="true" className="page-gradient">
-        <div className="spinning-gradient">
-          <div className="blur-layer" />
-        </div>
+        <div className="spinning-gradient" />
       </div>
 
       <SiteNav />

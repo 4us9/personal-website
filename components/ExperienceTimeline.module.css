@@ -1,6 +1,6 @@
 .frame {
   --tree-art: url("/experience/discharge.svg");
-  --arc-position: 50%;
+  view-timeline: --frame block;
   position: relative;
   isolation: isolate;
   color: #f3f3f6;
@@ -42,54 +42,60 @@
   width: 100%;
   height: calc(100% + 2rem);
   object-fit: cover;
-  mix-blend-mode: screen;
   pointer-events: none;
 }
 
 .lightning,
-.tree,
-.charge {
+.tree {
   position: absolute;
   inset: 0;
 }
 
-.tree,
-.charge,
-.lightning::after {
-  /* One copy of the art has a left and a right branch, so it covers two entries. */
-  background: var(--tree-art) top / 100% calc(200% / var(--entries)) repeat-y;
-}
-
 .tree {
-  opacity: .64;
+  /* One copy of the art has a left and a right branch, so it covers two entries.
+     It's drawn twice, one on the other, for a stronger glow. */
+  background:
+    var(--tree-art) top / 100% calc(200% / var(--entries)) repeat-y,
+    var(--tree-art) top / 100% calc(200% / var(--entries)) repeat-y;
 }
 
-.charge {
-  filter: brightness(1.4) drop-shadow(0 0 5px #a6a2ff);
-  mask-image: linear-gradient(to bottom, transparent calc(var(--arc-position) - 22%), #000 var(--arc-position), transparent calc(var(--arc-position) + 22%));
+/* Dims the lightning except for a clear band in the middle, which follows the scroll.
+   Only the shade moves, so the lightning is drawn once. Changing the lightning itself
+   on every frame made the page lag. */
+.shade {
+  position: absolute;
+  inset: -100% 0;
+  background: linear-gradient(rgb(0 0 0 / .45) 42%, transparent 50%, rgb(0 0 0 / .45) 58%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .frame[data-in-view] {
-    --lightning-play-state: running;
-  }
-
   .lightning {
     transform-origin: 49% 50%;
-    animation: sway 12s ease-in-out -6s infinite alternate;
-    animation-play-state: var(--lightning-play-state, paused);
+    will-change: transform;
+    animation: sway 12s ease-in-out -6s infinite alternate paused;
   }
 
-  .lightning::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    opacity: .7;
-    mask-image: linear-gradient(165deg, transparent 34%, #000 50%, transparent 66%);
-    mask-size: 100% 240%;
-    mask-repeat: no-repeat;
-    animation: ripple 16s ease-in-out -5s infinite alternate;
-    animation-play-state: var(--lightning-play-state, paused);
+  .frame[data-in-view] .lightning {
+    animation-play-state: running;
+  }
+
+  /* Browsers without scroll timelines keep the band in the middle and the cards still. */
+  @supports (animation-timeline: view()) {
+    .shade {
+      will-change: transform;
+      animation: follow linear both;
+      animation-timeline: --frame;
+    }
+
+    .timeline li {
+      view-timeline: --entry block;
+    }
+
+    .card {
+      animation: arrive linear both;
+      animation-timeline: --entry;
+      animation-range: entry 0% entry 100%;
+    }
   }
 }
 
@@ -98,9 +104,14 @@
   to { transform: skewX(1deg) skewY(-.2deg); }
 }
 
-@keyframes ripple {
-  from { mask-position: 0 0%; }
-  to { mask-position: 0 100%; }
+/* The shade is three frames tall, so a third of it is one frame. */
+@keyframes follow {
+  from { transform: translateY(-20%); }
+  to { transform: translateY(20%); }
+}
+
+@keyframes arrive {
+  from { opacity: .75; transform: translateY(16px); }
 }
 
 .timeline {
@@ -254,11 +265,5 @@
 @media (max-width: 27rem) {
   .meta {
     gap: .45rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .charge {
-    display: none;
   }
 }

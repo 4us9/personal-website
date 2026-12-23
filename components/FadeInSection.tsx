@@ -13,7 +13,7 @@ export default function FadeInSection({ children }: { children: React.ReactNode 
     return () => obs.disconnect();
   }, []);
   return (
-    <div ref={ref} className={`transition-all duration-700 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
+    <div ref={ref} className={`transition-[opacity,translate] duration-500 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
       {children}
     </div>
   );
