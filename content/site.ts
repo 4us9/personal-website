@@ -2,9 +2,9 @@
 // An empty link renders nothing: no icon, no button, no card.
 
 export const links = {
-  youtube: "", // not created yet
-  tiktok: "", // not created yet
-  instagram: "", // not created yet
+  youtube: "https://www.youtube.com/@pangautomates",
+  tiktok: "https://www.tiktok.com/@pangautomates",
+  instagram: "https://www.instagram.com/pangautomates/",
   github: "https://www.github.com/4us9",
   linkedin: "https://www.linkedin.com/in/austinpang9",
   email: "mailto:austinpang19@gmail.com",
@@ -25,8 +25,8 @@ export const metadata = {
   url: "https://austinpang.com",
   title: "Austin Pang",
   description:
-    "I build AI tools and show the work, including what broke. Final-year computer science student at the University of Saskatchewan.",
-  image: { url: "/icon.png", width: 192, height: 192, alt: "Austin Pang" },
+    "AI tools that do the boring work. I build them for real problems and show you how each one works. Final-year computer science student at the University of Saskatchewan.",
+  image: { url: "/icon.png", width: 512, height: 512, alt: "Austin Pang" },
 };
 
 export const nav = {
@@ -40,10 +40,10 @@ export const nav = {
 export const hero = {
   eyebrow: "HELLO! 👋 I'M",
   name: "Austin Pang",
-  line: "I build AI tools and show the work, including what broke.",
+  line: "AI tools that do the boring work.",
   highlight: "AI tools", // the part of `line` shown in sky blue
   secondLine:
-    "Final-year computer science student at the University of Saskatchewan. I graduate in April 2027.",
+    "I build them for real problems and show you how each one works.",
   watchButton: "Watch the final term", // shows once links.youtube is set
   projectsButton: "See what I've built",
   contactButton: "Message me", // shows until links.youtube is set
@@ -210,8 +210,6 @@ export const story = {
       now: { from: "2027-01-06", until: "2027-04-30" },
     },
   ] as StoryEntry[],
-  certificates:
-    "Certificates: Machine Learning Specialization (DeepLearning.AI), AWS Cloud Practitioner Essentials (AWS), Hands-on Introduction to Linux Commands and Shell Scripting (IBM), Claude Code in Action (Anthropic).",
 };
 
 export const contact = {
@@ -222,5 +220,5 @@ export const contact = {
 };
 
 export const footer = {
-  location: "Saskatoon, Saskatchewan",
+  logo: { src: "/logo.png", alt: "Austin Pang logo", width: 387, height: 283 },
 };

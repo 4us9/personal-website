@@ -1,27 +1,14 @@
-import {
-  AiFillGithub,
-  AiFillInstagram,
-  AiFillLinkedin,
-  AiFillMail,
-  AiFillYoutube,
-  AiOutlineTikTok,
-} from "react-icons/ai";
+import { platformIcons } from "@/components/platformIcons";
 import { links, platformNames, type Platform } from "@/content/site";
 
-const icons = [
-  ["youtube", AiFillYoutube],
-  ["tiktok", AiOutlineTikTok],
-  ["instagram", AiFillInstagram],
-  ["github", AiFillGithub],
-  ["linkedin", AiFillLinkedin],
-  ["email", AiFillMail],
-] as const satisfies readonly (readonly [Platform, unknown])[];
+const order: Platform[] = ["youtube", "tiktok", "instagram", "github", "linkedin", "email"];
 
 export default function SocialIcons({ placement }: { placement: string }) {
   return (
-    <ul className="-ml-1.5 flex items-center gap-2 text-3xl">
-      {icons.map(([platform, Icon]) =>
-        links[platform] ? (
+    <ul className="-ml-1.5 flex flex-wrap items-center gap-1 text-3xl min-[360px]:gap-2">
+      {order.map((platform) => {
+        const Icon = platformIcons[platform];
+        return links[platform] ? (
           <li key={platform}>
             <a
               href={links[platform]}
@@ -33,8 +20,8 @@ export default function SocialIcons({ placement }: { placement: string }) {
               <Icon aria-hidden="true" />
             </a>
           </li>
-        ) : null
-      )}
+        ) : null;
+      })}
     </ul>
   );
 }

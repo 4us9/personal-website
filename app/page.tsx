@@ -1,7 +1,6 @@
 import Image from "next/image";
 
 import CtaLink from "@/components/CtaLink";
-import CurrentYear from "@/components/CurrentYear";
 import ExperienceTimeline from "@/components/ExperienceTimeline";
 import Facts from "@/components/Facts";
 import FadeInSection from "@/components/FadeInSection";
@@ -37,7 +36,7 @@ export default function Home() {
               {highlighted && <span className="font-semibold text-sky-300">{hero.highlight}</span>}
               {lineEnd}
             </p>
-            <p className="max-w-md leading-relaxed text-white/90">{hero.secondLine}</p>
+            <p className="text-balance max-w-md leading-relaxed text-white/90">{hero.secondLine}</p>
             <div className="mt-1 flex flex-wrap gap-3">
               {links.youtube ? (
                 <>
@@ -85,7 +84,6 @@ export default function Home() {
 
         <Section id="story" heading={story.heading}>
           <ExperienceTimeline />
-          <p className="mt-8 text-sm leading-relaxed text-white/80">{story.certificates}</p>
         </Section>
 
         <Section id="contact" heading={contact.heading}>
@@ -97,10 +95,9 @@ export default function Home() {
         </Section>
       </main>
 
-      <footer className="mx-auto flex w-full max-w-6xl flex-col items-center gap-3 px-4 pb-10 pt-4 text-sm text-white md:flex-row md:justify-between md:px-8">
+      <footer className="mx-auto flex w-full max-w-6xl flex-col items-center gap-6 px-4 pb-10 pt-4 md:grid md:grid-cols-[1fr_auto_1fr] md:px-8">
         <SocialIcons placement="footer" />
-        <p>{footer.location}</p>
-        <p className="min-w-8"><CurrentYear /></p>
+        <Image {...footer.logo} alt={footer.logo.alt} className="h-10 w-auto" />
       </footer>
     </>
   );
