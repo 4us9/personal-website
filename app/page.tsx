@@ -4,6 +4,7 @@ import { AiFillLinkedin, AiFillGithub, AiFillMail } from 'react-icons/ai';
 
 import ProjectCard from "@/components/ProjectCard";
 import FadeInSection from "@/components/FadeInSection";
+import ExperienceTimeline from "@/components/ExperienceTimeline";
 
 const fugaz = Fugaz_One({
   weight: '400',
@@ -43,7 +44,7 @@ export default function Home() {
 
     {/* LEFT column — text */}
     <div className="flex flex-col items-start text-left gap-5">
-      <span className="text-4xl tracking-wide text-white/70">HELLO! 👋 I'M</span>
+      <span className="text-4xl tracking-wide text-white/70">HELLO! 👋 I&apos;M</span>
 
       <h1 className={`${fugaz.className} hero-name text-8xl`}>
         Austin Pang
@@ -86,6 +87,8 @@ export default function Home() {
     </div>
   </div>
   </section>
+
+<ExperienceTimeline headingClass={fugaz.className} />
 
 <section className="bg-[#020510] pt-20 pb-24">
   <FadeInSection>
